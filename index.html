@@ -1,236 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>M2 Agency</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif; color: #333; line-height: 1.8; }
-    a { text-decoration: none; color: inherit; }
-
-    /* Nav */
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; background: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-    .logo { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: 1px; text-decoration: none; color: #1a1a2e; }
-    .logo-mark { width: 36px; height: 36px; background: linear-gradient(135deg, #1a1a2e 0%, #4a6fa5 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 0; }
-    nav ul { list-style: none; display: flex; gap: 28px; font-size: 14px; }
-    nav ul a:hover { opacity: 0.6; }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 55vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80') center/cover no-repeat;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 15, 30, 0.45);
-    }
-    .hero h1 {
-      position: relative;
-      font-size: 48px;
-      font-weight: 300;
-      letter-spacing: 6px;
-      color: #fff;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
-    }
-
-    /* Section */
-    section { padding: 80px 40px; max-width: 960px; margin: 0 auto; }
-    .section-title { text-align: center; font-size: 28px; font-weight: 300; letter-spacing: 2px; margin-bottom: 50px; }
-    .section-title::after { content: ""; display: block; width: 40px; height: 2px; background: #333; margin: 16px auto 0; }
-
-    /* Services */
-    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
-    .service { background: #fafbfc; border-radius: 12px; padding: 36px 32px; border: 1px solid #eef0f3; }
-    .service-icon { width: 48px; height: 48px; background: linear-gradient(135deg, #4a6fa5, #6b8fc7); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
-    .service-icon svg { width: 24px; height: 24px; fill: #fff; }
-    .service h3 { font-size: 20px; margin-bottom: 14px; font-weight: 700; color: #1a1a2e; }
-    .service h4 { font-size: 15px; margin: 22px 0 8px; font-weight: 600; color: #4a6fa5; padding-left: 14px; border-left: 3px solid #4a6fa5; }
-    .service p { font-size: 14px; color: #666; }
-
-    /* Company */
-    .company-section { background: linear-gradient(135deg, #1a1a2e 0%, #2d3a5c 100%); color: #fff; padding: 80px 40px; }
-    .company-section .section-title { color: #fff; }
-    .company-section .section-title::after { background: #6b8fc7; }
-    .company-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 960px; margin: 0 auto; }
-    .company-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); padding: 28px 20px; text-align: center; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
-    .company-card dt { font-size: 12px; margin-bottom: 10px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase; }
-    .company-card dd { font-size: 15px; font-weight: 500; }
-
-    /* Contact */
-    .contact-section { padding: 80px 40px; max-width: 640px; margin: 0 auto; }
-    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .contact-form .full { grid-column: 1 / -1; }
-    .contact-form label { font-size: 13px; color: #555; display: block; margin-bottom: 4px; }
-    .contact-form input, .contact-form textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; font-family: inherit; transition: border-color 0.2s; }
-    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #4a6fa5; }
-    .contact-form textarea { height: 120px; resize: vertical; }
-    .contact-form button { grid-column: 1 / -1; padding: 14px; background: #1a1a2e; color: #fff; border: none; border-radius: 4px; font-size: 15px; cursor: pointer; transition: background 0.2s; }
-    .contact-form button:hover { background: #2d3a5c; }
-    .contact-form button:disabled { background: #999; cursor: not-allowed; }
-    .form-success { display: none; grid-column: 1 / -1; text-align: center; padding: 16px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 14px; }
-    .form-success.show { display: block; }
-
-    /* Footer */
-    footer { text-align: center; padding: 30px 40px; background: #1a1a2e; color: #aaa; font-size: 13px; }
-    footer a { color: #6b8fc7; transition: color 0.2s; }
-    footer a:hover { color: #93b5e0; }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero { min-height: 40vh; }
-      .hero h1 { font-size: 32px; letter-spacing: 4px; }
-      .services-grid { grid-template-columns: 1fr; gap: 30px; }
-      .company-grid { grid-template-columns: 1fr 1fr; }
-      section, .contact-section { padding: 60px 20px; }
-      .contact-form { grid-template-columns: 1fr; }
-      nav { padding: 12px 20px; }
-      nav ul { gap: 16px; font-size: 13px; }
-    }
-  </style>
+  <meta name="description" content="M2 Agencyは、ウェブサイト制作・運営と記事制作を通して、伝わる仕組みを設計します。">
+  <meta name="theme-color" content="#081321">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+  <title>M2 Agency | 伝わるを、設計する。</title>
+  <link rel="preload" href="assets/hero-m2-agency.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="M2 Agency ホーム">
+      <span class="brand-mark" aria-hidden="true">M²</span><span>M2 Agency</span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="global-nav" data-menu-button>
+      <span class="sr-only">メニューを開く</span><span></span><span></span>
+    </button>
+    <nav id="global-nav" class="global-nav" aria-label="メインナビゲーション" data-nav>
+      <a href="#services">Services</a><a href="#approach">Approach</a><a href="#company">Company</a>
+      <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-<nav>
-  <a href="#home" class="logo">
-    <div class="logo-mark">M2</div>
-    M2 Agency
-  </a>
-  <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#services">Service</a></li>
-    <li><a href="#company">Company</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<div class="hero" id="home">
-  <h1>M2 Agency</h1>
-</div>
-
-<section id="services">
-  <h2 class="section-title">Services</h2>
-  <div class="services-grid">
-    <div class="service">
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true"></div><div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">WEB DESIGN / CONTENT</p>
+        <h1 id="hero-title">伝わるを、<br><em>設計する。</em></h1>
+        <p class="hero-copy">ウェブサイトとコンテンツの両面から、<br class="desktop-only">ビジネスの魅力が届き続ける仕組みをつくります。</p>
+        <a class="circle-link" href="#services"><span>View our services</span><span class="circle-link-icon" aria-hidden="true">↓</span></a>
       </div>
-      <h3>ウェブサイト事業</h3>
-      <p>クライアントのウェブサイトを効果的に運営し、魅力的なデザインに改善するための包括的なサービスを提供しています。ウェブサイトの企画、制作、管理、更新、改善に関するあらゆるニーズに対応し、オンラインプレゼンスを強化します。</p>
-      <h4>ウェブサイト制作</h4>
-      <p>クライアントのビジョンに基づき、魅力的で効果的なウェブサイトを制作することを専門としています。ユーザビリティとSEO対策を重視し、ウェブサイトの企画立案から制作までを丁寧に行います。</p>
-      <h4>ウェブサイト運営</h4>
-      <p>ウェブサイトの定期的な更新と管理、ページの追加や修正、画像や動画の更新など必要な変更を迅速に対応します。</p>
-      <h4>ターゲット市場</h4>
-      <p>ウェブサイトを持つ企業や個人事業主、ブログ運営者など、オンラインプレゼンスを強化したい顧客を対象にしています。</p>
-    </div>
-    <div class="service">
-      <div class="service-icon">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+      <p class="hero-index" aria-hidden="true">M2 / TOKYO / 2023</p>
+    </section>
+
+    <section class="intro section-shell reveal" aria-labelledby="intro-title">
+      <p class="section-number">01 / About us</p>
+      <div class="intro-body">
+        <h2 id="intro-title">見た目を整えるだけでは、<br>成果につながらない。</h2>
+        <p>誰に、何を、どう届けるか。M2 Agencyは、目的と伝える相手を整理するところから始めます。つくって終わりではなく、公開後の運営や改善まで見据えた、扱いやすく育てやすいウェブサイトとコンテンツを提供します。</p>
       </div>
-      <h3>記事制作</h3>
-      <p>提携ライターと海外在住ライターの多岐にわたる経験と専門知識を生かし、クライアントのニーズに適したマーケティング戦略の立案、取材活動、執筆業務、そして記事の品質管理までを包括的に提供しています。</p>
-      <h4>記事作成サービス</h4>
-      <p>SEOに対応したウェブコンテンツの制作やブログ記事、SNSコンテンツ、ニュースレターなど幅広いコンテンツ形式で記事を作成します。</p>
-      <h4>編集・校正サービス</h4>
-      <p>記事の校正、編集、スタイルの統一など、プロフェッショナルな編集サービスを提供します。</p>
-      <h4>コンテンツマーケティング戦略の立案</h4>
-      <p>ターゲット層に合わせたコンテンツマーケティング戦略の立案と実行支援を行います。</p>
-    </div>
-  </div>
-</section>
+    </section>
 
-<div class="company-section" id="company">
-  <h2 class="section-title">Company</h2>
-  <div class="company-grid">
-    <div class="company-card">
-      <dl><dt>会社名</dt><dd>株式会社M2 Agency</dd></dl>
-    </div>
-    <div class="company-card">
-      <dl><dt>代表者</dt><dd>代表取締役 森美咲</dd></dl>
-    </div>
-    <div class="company-card">
-      <dl><dt>設立日</dt><dd>2023年6月13日</dd></dl>
-    </div>
-    <div class="company-card">
-      <dl><dt>所在地</dt><dd>東京都目黒区中目黒4-8-25</dd></dl>
-    </div>
-  </div>
-</div>
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <div><p class="section-number light">02 / Services</p><h2 id="services-title">事業を前へ進める、<br>2つの専門領域。</h2></div>
+          <p>設計・制作・運営を分断せず、必要な工程を一つの流れとして支援します。</p>
+        </div>
+        <div class="service-list">
+          <article class="service-card reveal">
+            <div class="service-visual service-visual-web" aria-hidden="true">
+              <span class="browser-frame"><i></i><i></i><i></i></span><span class="browser-line line-a"></span><span class="browser-line line-b"></span><span class="browser-block"></span>
+            </div>
+            <div class="service-content">
+              <p class="service-index">SERVICE 01</p><h3>ウェブサイト事業</h3>
+              <p>企画からデザイン、制作、公開後の更新・改善まで。使いやすさと伝わりやすさを両立し、継続して活用できるウェブサイトをつくります。</p>
+              <ul class="tag-list" aria-label="対応内容"><li>企画・設計</li><li>デザイン・制作</li><li>運営・改善</li></ul>
+            </div>
+          </article>
+          <article class="service-card service-card-reverse reveal">
+            <div class="service-visual service-visual-content" aria-hidden="true">
+              <span class="paper paper-back"></span><span class="paper paper-front"><i></i><i></i><i></i><i></i></span><span class="edit-mark">M2</span>
+            </div>
+            <div class="service-content">
+              <p class="service-index">SERVICE 02</p><h3>記事制作</h3>
+              <p>取材・執筆から編集・校正、コンテンツ戦略まで。読者に届く言葉と構成を設計し、ブランドの信頼を積み重ねるコンテンツを制作します。</p>
+              <ul class="tag-list" aria-label="対応内容"><li>取材・執筆</li><li>編集・校正</li><li>SEOコンテンツ</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<div class="contact-section" id="contact">
-  <h2 class="section-title">Contact</h2>
-  <form class="contact-form" id="contactForm">
-    <div>
-      <label>名前 *</label>
-      <input type="text" name="name" required placeholder="名前を入力してください">
-    </div>
-    <div>
-      <label>メールアドレス *</label>
-      <input type="email" name="email" required placeholder="メールアドレスを入力">
-    </div>
-    <div>
-      <label>電話番号</label>
-      <input type="tel" name="phone" placeholder="電話番号を入力してください">
-    </div>
-    <div>
-      <label>住所</label>
-      <input type="text" name="address" placeholder="住所">
-    </div>
-    <div class="full">
-      <label>件名</label>
-      <input type="text" name="subject" placeholder="件名を入力してください">
-    </div>
-    <div class="full">
-      <label>メッセージ</label>
-      <textarea name="message" placeholder="メッセージを入力..."></textarea>
-    </div>
-    <button type="submit" id="submitBtn">送信</button>
-    <div class="form-success" id="formSuccess">✓ お問い合わせが送信されました</div>
-  </form>
-</div>
+    <section class="approach section-shell" id="approach" aria-labelledby="approach-title">
+      <div class="approach-heading reveal"><p class="section-number">03 / Approach</p><h2 id="approach-title">一緒に考え、<br>一緒に育てる。</h2></div>
+      <ol class="approach-list">
+        <li class="reveal"><span>01</span><div><h3>Listen</h3><p>目的や課題、届けたい相手を丁寧に整理します。</p></div></li>
+        <li class="reveal"><span>02</span><div><h3>Design</h3><p>情報と体験を設計し、最適な形に落とし込みます。</p></div></li>
+        <li class="reveal"><span>03</span><div><h3>Grow</h3><p>公開後の運営と改善を重ね、価値を育てます。</p></div></li>
+      </ol>
+    </section>
 
-<footer>
-  <p><strong>M2 Agency</strong></p>
-  <p><a href="mailto:info@m2-agency.net">info@m2-agency.net</a></p>
-</footer>
+    <section class="company" id="company" aria-labelledby="company-title">
+      <div class="section-shell company-grid">
+        <div class="company-heading reveal"><p class="section-number light">04 / Company</p><h2 id="company-title">会社情報</h2></div>
+        <dl class="company-data reveal">
+          <div><dt>会社名</dt><dd>株式会社M2 Agency</dd></div><div><dt>代表者</dt><dd>代表取締役 森美咲</dd></div>
+          <div><dt>設立日</dt><dd>2023年6月13日</dd></div><div><dt>所在地</dt><dd>東京都目黒区中目黒4-8-25</dd></div>
+        </dl>
+      </div>
+    </section>
 
-<script>
-document.getElementById('contactForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  const msg = document.getElementById('formSuccess');
-  btn.disabled = true;
-  btn.textContent = '送信中...';
-  msg.classList.remove('show');
-
-  try {
-    const data = new FormData(this);
-    const res = await fetch('https://formsubmit.co/ajax/info@m2-agency.net', {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    });
-    if (res.ok) {
-      msg.classList.add('show');
-      this.reset();
-    } else {
-      alert('送信に失敗しました。もう一度お試しください。');
-    }
-  } catch {
-    alert('送信に失敗しました。もう一度お試しください。');
-  }
-  btn.disabled = false;
-  btn.textContent = '送信';
-});
-</script>
-
+    <section class="contact section-shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-intro reveal">
+        <p class="section-number">05 / Contact</p><h2 id="contact-title">まずは、話を<br>聞かせてください。</h2>
+        <p>ウェブサイトや記事制作のご相談・お見積もりは、こちらのフォームからお問い合わせください。</p>
+      </div>
+      <form class="contact-form reveal" id="contact-form" method="post" novalidate>
+        <input type="hidden" name="_subject" value="M2 Agency サイトからのお問い合わせ"><input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_url" value="https://www.m2-agency.net/#contact"><input type="hidden" name="_next" value="https://www.m2-agency.net/?sent=1#contact">
+        <div class="honey-field" aria-hidden="true"><label for="website">この項目は空欄のままにしてください</label><input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <div class="form-status form-status-success" id="form-success" role="status" hidden>お問い合わせを受け付けました。内容を確認のうえご連絡します。</div>
+        <div class="form-status form-status-error" id="form-error" role="alert" hidden>入力内容をご確認ください。</div>
+        <div class="form-row"><label for="name">お名前 <span>必須</span></label><input id="name" type="text" name="name" autocomplete="name" maxlength="80" required></div>
+        <div class="form-row"><label for="email">メールアドレス <span>必須</span></label><input id="email" type="email" name="email" autocomplete="email" maxlength="160" required></div>
+        <div class="form-row"><label for="company-name">会社名・屋号</label><input id="company-name" type="text" name="company" autocomplete="organization" maxlength="100"></div>
+        <div class="form-row"><label for="category">ご相談内容 <span>必須</span></label><select id="category" name="category" required><option value="">選択してください</option><option value="ウェブサイト制作">ウェブサイト制作</option><option value="ウェブサイト運営・改善">ウェブサイト運営・改善</option><option value="記事制作・編集">記事制作・編集</option><option value="その他">その他</option></select></div>
+        <div class="form-row form-row-full"><label for="message">お問い合わせ内容 <span>必須</span></label><textarea id="message" name="message" rows="6" minlength="10" maxlength="2000" required></textarea><p class="field-note">10〜2,000文字でご入力ください。</p></div>
+        <div class="form-action"><p>送信時に迷惑送信防止の確認画面が表示される場合があります。</p><button type="submit">内容を送信する <span aria-hidden="true">↗</span></button></div>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark" aria-hidden="true">M²</span><span>M2 Agency</span></div><p>お問い合わせは上記フォームからお願いいたします。</p><p class="copyright">© 2023 M2 Agency</p></footer>
 </body>
 </html>
